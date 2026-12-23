@@ -15,4 +15,4 @@ python3 -m http.server 8080 --bind 127.0.0.1
 PW_CHANNEL=chrome node tests/journey.cjs   # 需要 Playwright，可用 TEST_URL 指定網址
 ```
 
-GitHub Actions 測試通過後發布靜態檔案。字型依 SIL Open Font License 使用，授權檔在 `assets`。
+GitHub Actions 測試通過後發布靜態檔案。程式碼以 [MIT License](LICENSE) 釋出。`assets/work-sans.woff2` 字型依 SIL Open Font License 使用，授權檔在 `assets/work-license.txt`，不在 MIT 範圍內。
