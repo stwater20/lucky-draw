@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'none'; img-src 'self' data: blob:; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- seo -->
+<title>尾牙抽獎｜投影大螢幕、未到場補抽，結果可以重算</title>
+<meta name="description" content="貼上員工名單就能抽尾牙獎品。圓桌轉盤投影開獎，一次抽多位，未到場可補抽，結果匯出 CSV。開獎前公布封存碼，結束後人人都能重算。名單只留在瀏覽器。">
+<link rel="canonical" href="https://lucky-draw.sectools.tw/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="尾牙抽獎">
+<meta property="og:title" content="尾牙抽獎｜投影大螢幕、未到場補抽，結果可以重算">
+<meta property="og:description" content="貼上員工名單就能抽尾牙獎品。圓桌轉盤投影開獎，一次抽多位，未到場可補抽，結果匯出 CSV。開獎前公布封存碼，結束後人人都能重算。名單只留在瀏覽器。">
+<meta property="og:url" content="https://lucky-draw.sectools.tw/">
+<meta property="og:image" content="https://lucky-draw.sectools.tw/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="尾牙抽獎操作畫面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="尾牙抽獎｜投影大螢幕、未到場補抽，結果可以重算">
+<meta name="twitter:description" content="貼上員工名單就能抽尾牙獎品。圓桌轉盤投影開獎，一次抽多位，未到場可補抽，結果匯出 CSV。開獎前公布封存碼，結束後人人都能重算。名單只留在瀏覽器。">
+<meta name="twitter:image" content="https://lucky-draw.sectools.tw/og-image.png">
+<meta name="twitter:image:alt" content="尾牙抽獎操作畫面">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://lucky-draw.sectools.tw/#app","name":"尾牙抽獎","url":"https://lucky-draw.sectools.tw/","description":"貼上員工名單就能抽尾牙獎品。圓桌轉盤投影開獎，一次抽多位，未到場可補抽，結果匯出 CSV。開獎前公布封存碼，結束後人人都能重算。名單只留在瀏覽器。","inLanguage":"zh-Hant-TW","applicationCategory":"BusinessApplication","operatingSystem":"Web","featureList":["匯入名單與重複檢查","投影大螢幕與觀眾視窗","未到場補抽","可重算的抽獎紀錄","CSV 匯出"],"image":"https://lucky-draw.sectools.tw/og-image.png","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"TWD"},"subjectOf":{"@type":"WebPage","@id":"https://lucky-draw.sectools.tw/guide.html#page","url":"https://lucky-draw.sectools.tw/guide.html"}}</script>
+<!-- /seo -->
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="app.css?v=d0cbf3dd23"><script src="engine.js?v=9003ca4bad" defer></script><script src="table.js?v=f9831f5dd6" defer></script><script src="stage.js?v=22ff7930a2" defer></script><script src="app.js?v=debe065c7c" defer></script>
+</head><body>
+<div id="page">
+<div class="top"><header class="wrap"><h1><a class="brand" href="./"><img src="favicon.svg" width="39" height="39" alt="">尾牙抽獎 <i>Banquet Draw</i></a></h1><nav><a href="guide.html" title="尾牙抽獎使用指南">使用指南</a><button id="openVerify">核對紀錄</button><button id="openSettings" class="line">活動設定</button></nav></header></div>
+<main class="wrap">
+<section id="banner" aria-labelledby="nextTitle"><div class="awning"></div><div class="art"><div class="banquet"></div></div>
+<div class="next"><div class="status"><span id="eventName"></span><span id="isDemo" hidden>範例資料</span></div>
+<h2 id="nextTitle"></h2><p id="nextItem"></p><p id="nextInfo"></p>
+<div class="btns"><button id="openStage" class="gold">開啟大螢幕</button><button id="drawHere" class="ghost"></button></div>
+<button id="openScreen" class="plain">有外接投影機？另開觀眾視窗，這裡當主控台</button></div></section>
+<div id="alert" role="alert" hidden></div>
+<div id="demo"><span id="demoText"></span><button id="mine"></button></div>
+<div class="columns"><div class="col">
+<section id="prizes" class="paper" aria-labelledby="prizeHead"><div class="head"><h2 id="prizeHead">獎項 <small id="prizeCount"></small></h2><button id="addPrize" class="primary">新增獎項</button></div>
+<ol id="prizeList"></ol><p class="notice">依這個順序抽。拖左邊的把手調整，或選到把手後按上下鍵。點獎項可以改成下一個抽。</p></section>
+<section id="results" class="paper" aria-labelledby="resultHead"><div class="head"><h2 id="resultHead">得獎結果 <small id="resultCount"></small></h2><div class="btns"><button id="copy" class="line">複製文字</button><button id="csv" class="line">下載 CSV</button></div></div><div id="draws"></div></section>
+</div><div class="col">
+<section id="people" class="paper" aria-labelledby="peopleHead"><div class="head"><h2 id="peopleHead">名單 <small id="peopleCount"></small></h2><div class="btns"><button id="addPerson" class="line">加一位</button><button id="importPeople" class="primary">匯入名單</button></div></div>
+<div class="tools"><input id="search" type="search" placeholder="找姓名、部門或工號" aria-label="找姓名、部門或工號" autocomplete="off"><select id="filter" aria-label="篩選名單"><option value="all">全部</option><option value="in">還能抽</option><option value="won">已得獎</option><option value="off">不參加</option></select></div>
+<div id="dupes" hidden></div><ul id="peopleList" tabindex="0"></ul><button id="more" class="line wide" hidden></button><p class="notice" id="peopleNote"></p></section>
+<section id="proof" class="paper" aria-labelledby="proofHead"><div class="head"><h2 id="proofHead">公正紀錄</h2><span id="proofState" class="tag"></span></div>
+<p class="lead" id="proofLead"></p>
+<dl><dt>封存碼 <button class="plain" data-copy="commit">複製</button></dt><dd><code id="commit"></code></dd><dt>名單指紋 <button class="plain" data-copy="print">複製</button></dt><dd><code id="print"></code></dd></dl>
+<label for="audience">現場數字</label><input id="audience" maxlength="60" autocomplete="off" placeholder="開獎前請台下喊幾個數字，例如 8 27 61"><p class="notice" id="audienceNote"></p>
+<div class="btns" id="proofButtons"></div></section>
+</div></div>
+<footer><span id="saved"></span><a href="https://sectools.tw/tools/" target="_blank" rel="noopener">SecTools.tw ↗</a></footer>
+<div class="st-support"><a class="st-coffee" href="https://sectools.tw/support" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>小額贊助</span></a></div>
+</main></div>
+
+<div id="stage" hidden role="region" aria-label="抽獎大螢幕">
+<div class="awning"></div><div id="table"><div class="banquet"></div><div id="seats" aria-hidden="true"></div></div><div id="scrim"></div>
+<div id="panel"></div><div id="roll" aria-hidden="true"><span></span></div><div id="reveal"><h2 id="revealHead"></h2><div id="cards"></div></div>
+<div id="bar"></div>
+<div id="controls" role="toolbar" aria-label="主持人操作"><button data-stage="prev">上一獎</button><button data-stage="go" class="gold"></button><button data-stage="next">下一獎</button><button data-stage="sound" aria-pressed="false">音效</button><button data-stage="full">全螢幕</button><button data-stage="exit">離開</button></div>
+</div>
+<div id="live" class="sr" role="status" aria-live="assertive"></div>
+<dialog id="dialog" aria-labelledby="heading"><div class="head"><h2 id="heading"></h2><button id="close" aria-label="關閉">×</button></div><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

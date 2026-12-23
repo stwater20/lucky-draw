@@ -1,0 +1,57 @@
+name: Test and publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare static files
+        run: |
+          mkdir _site
+          cp CNAME .nojekyll index.html guide.html *.js *.css *.svg og-image.png robots.txt sitemap.xml _site/
+          if [ -d assets ]; then cp -R assets _site/; fi
+          if [ -d fonts ]; then cp -R fonts _site/; fi
+          for file in _site/*.js; do node --check "$file"; done
+      - name: Test calculations
+        run: node --test tests/*.test.cjs
+      - name: Test visitor journeys on Chrome
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory _site >/tmp/site.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl -fsS --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/ >/dev/null
+          node tests/journey.cjs
+        env:
+          PW_CHANNEL: chrome
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: verify
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy verified website to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4
